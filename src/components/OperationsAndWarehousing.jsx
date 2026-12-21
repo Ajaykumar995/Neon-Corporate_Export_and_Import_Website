@@ -40,32 +40,32 @@ export default function OperationsAndWarehousing() {
                   key={item.stage}
                   initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.4, delay: idx * 0.06 }}
-                  className="relative bg-[#F4F7FA] border border-slate-200 rounded-md p-6 flex flex-col justify-between"
+                  className="relative bg-[#FAF9F6] border border-slate-200 rounded-lg p-6 flex flex-col justify-between hover:border-[#D96B16]/60 hover:bg-white transition-colors"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-10 h-10 rounded bg-[#10243A] text-[#25B9D1] flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-md bg-[#073D2E] text-[#F28C28] flex items-center justify-center">
                         <Icon className="w-5 h-5" strokeWidth={1.8} />
                       </div>
-                      <span className="text-xs font-mono font-bold text-[#526577]">
+                      <span className="text-xs font-mono font-bold text-[#4B5B53]">
                         STAGE 0{idx + 1}
                       </span>
                     </div>
-                    <h3 className="font-display text-base font-bold text-[#10243A]">
+                    <h3 className="font-display text-base font-bold text-[#073D2E]">
                       {item.stage}
                     </h3>
-                    <div className="text-xs font-semibold text-[#174A70] mt-1 mb-2.5">
+                    <div className="text-xs font-semibold text-[#D96B16] mt-1 mb-2.5">
                       {item.sublabel}
                     </div>
-                    <p className="text-xs text-[#526577] leading-relaxed">
+                    <p className="text-xs text-[#4B5B53] leading-relaxed">
                       {item.detail}
                     </p>
                   </div>
 
                   {idx < SUPPLY_CHAIN_STAGES.length - 1 && (
-                    <div className="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white border border-slate-300 items-center justify-center text-[#174A70] shadow-xs">
+                    <div className="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white border border-slate-300 items-center justify-center text-[#073D2E] shadow-xs">
                       <ChevronRight className="w-3.5 h-3.5" />
                     </div>
                   )}
@@ -77,7 +77,7 @@ export default function OperationsAndWarehousing() {
       </section>
 
       {/* SECTION 11: How NEON Global Trade Works */}
-      <section className="py-20 lg:py-24 bg-[#F4F7FA] border-b border-slate-200/80 bg-architectural-grid">
+      <section className="py-20 lg:py-24 bg-[#FAF9F6] border-b border-slate-200/80 bg-architectural-grid">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-28">
@@ -94,18 +94,18 @@ export default function OperationsAndWarehousing() {
                   key={step.number}
                   initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.4, delay: idx * 0.06 }}
-                  className="bg-white border border-slate-200 rounded-md p-6 sm:p-7 flex items-start gap-6"
+                  className="bg-white border border-slate-200 rounded-lg p-6 sm:p-7 flex items-start gap-6 hover:border-[#073D2E]/35 transition-colors"
                 >
-                  <div className="font-display text-3xl sm:text-4xl font-extrabold text-[#25B9D1] leading-none shrink-0">
+                  <div className="font-display text-3xl sm:text-4xl font-extrabold text-[#D96B16] leading-none shrink-0">
                     {step.number}
                   </div>
                   <div className="border-l border-slate-200 pl-6">
-                    <h3 className="font-display text-xl font-bold text-[#10243A] mb-2">
+                    <h3 className="font-display text-xl font-bold text-[#073D2E] mb-2">
                       {step.title}
                     </h3>
-                    <p className="text-sm sm:text-base text-[#526577] leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#4B5B53] leading-relaxed">
                       {step.description}
                     </p>
                   </div>
@@ -130,12 +130,12 @@ export default function OperationsAndWarehousing() {
               <div className="divide-y divide-slate-200 border-t border-b border-slate-200">
                 {WAREHOUSE_CAPABILITIES.map((cap) => (
                   <div key={cap.title} className="py-4 flex items-start gap-3.5">
-                    <Layers className="w-5 h-5 text-[#174A70] shrink-0 mt-0.5" />
+                    <Layers className="w-5 h-5 text-[#D96B16] shrink-0 mt-0.5" />
                     <div>
-                      <h3 className="font-display text-base font-bold text-[#10243A]">
+                      <h3 className="font-display text-base font-bold text-[#073D2E]">
                         {cap.title}
                       </h3>
-                      <p className="text-sm text-[#526577] mt-1 leading-relaxed">
+                      <p className="text-sm text-[#4B5B53] mt-1 leading-relaxed">
                         {cap.description}
                       </p>
                     </div>
@@ -145,11 +145,11 @@ export default function OperationsAndWarehousing() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-md overflow-hidden border border-slate-200 bg-[#10243A]">
+              <div className="rounded-lg overflow-hidden border border-slate-200 bg-[#073D2E] group shadow-sm">
                 <img
                   src="/images/warehouse-distribution.jpg"
                   alt="Modern high-bay international logistics warehouse and distribution center interior"
-                  className="w-full h-[460px] object-cover"
+                  className="w-full h-[460px] object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               </div>
             </div>

@@ -12,17 +12,17 @@ export default function SectionHeader({
     <div className={`max-w-3xl ${isCenter ? 'mx-auto text-center' : ''}`}>
       {eyebrow && (
         <div
-          className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] mb-3 ${
-            dark ? 'text-[#25B9D1]' : 'text-[#174A70]'
+          className={`inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] mb-3 ${
+            dark ? 'text-[#F28C28]' : 'text-[#D96B16]'
           }`}
         >
-          <span className="w-5 h-[2px] bg-[#25B9D1] inline-block" />
+          <span className="w-6 h-[2px] bg-[#F28C28] inline-block rounded-full" />
           <span>{eyebrow}</span>
         </div>
       )}
       <h2
-        className={`font-display text-3xl sm:text-4xl font-bold leading-tight tracking-tight ${
-          dark ? 'text-white' : 'text-[#10243A]'
+        className={`font-display text-3xl sm:text-4xl font-extrabold leading-[1.15] tracking-tight ${
+          dark ? 'text-white' : 'text-[#073D2E]'
         }`}
       >
         {title}
@@ -30,7 +30,7 @@ export default function SectionHeader({
       {subtitle && (
         <p
           className={`mt-4 text-base sm:text-lg leading-relaxed ${
-            dark ? 'text-slate-300' : 'text-[#526577]'
+            dark ? 'text-slate-300' : 'text-[#4B5B53]'
           }`}
         >
           {subtitle}

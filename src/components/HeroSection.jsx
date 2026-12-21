@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   Ship,
   Plane,
@@ -22,6 +22,13 @@ const MODE_ICONS = {
 };
 
 export default function HeroSection({ onExploreServices, onRequestQuote }) {
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const bgParallaxY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+
   const [selectedMode, setSelectedMode] = useState('sea');
   const [tradeType, setTradeType] = useState('Export');
   const [corridor, setCorridor] = useState('');
@@ -53,8 +60,9 @@ export default function HeroSection({ onExploreServices, onRequestQuote }) {
 
   return (
     <section
+      ref={heroRef}
       id="home"
-      className="relative bg-gradient-to-br from-[#FFF7ED] via-[#FDE8CE] to-[#F7CFA2] text-[#073D2E] pt-24 pb-16 lg:pt-28 lg:pb-20 overflow-hidden border-b border-[#F28C28]/25"
+      className="relative scroll-mt-20 bg-gradient-to-br from-[#FFF7ED] via-[#FDE8CE] to-[#F7CFA2] text-[#073D2E] pt-24 pb-16 lg:pt-28 lg:pb-20 overflow-hidden border-b border-[#F28C28]/25"
     >
       {/* Subtle Architectural Grid & Soft Warm Orange Atmospheric Lighting */}
       <div className="absolute inset-0 bg-architectural-grid opacity-55 pointer-events-none" />
@@ -67,12 +75,13 @@ export default function HeroSection({ onExploreServices, onRequestQuote }) {
         style={{ background: 'radial-gradient(circle, rgba(217,107,22,0.22) 0%, rgba(255,247,237,0) 70%)' }}
       />
 
-      {/* Right-Side Warm Burnt Orange Architectural Panel */}
-      <div className="hidden lg:block absolute top-0 right-0 bottom-0 w-[35%] bg-gradient-to-b from-[#F28C28] via-[#D96B16] to-[#B8540D] pointer-events-none">
-        <img
+      {/* Right-Side Warm Burnt Orange Architectural Panel with Subtle Parallax */}
+      <div className="hidden lg:block absolute top-0 right-0 bottom-0 w-[35%] bg-gradient-to-b from-[#F28C28] via-[#D96B16] to-[#B8540D] pointer-events-none overflow-hidden">
+        <motion.img
+          style={{ y: bgParallaxY }}
           src="/images/hero-cargo.jpg"
           alt="International container vessel docked at deepwater maritime terminal"
-          className="w-full h-full object-cover object-center opacity-20 mix-blend-multiply"
+          className="w-full h-[115%] object-cover object-center opacity-20 mix-blend-multiply"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-[#F28C28]/60 via-[#D96B16]/75 to-[#073D2E]/35" />
       </div>

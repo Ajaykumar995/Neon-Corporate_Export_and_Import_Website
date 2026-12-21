@@ -229,6 +229,54 @@ export const CUSTOMS_PILLARS = [
   },
 ];
 
+export const INCOTERMS_MATRIX = [
+  {
+    code: 'EXW',
+    name: 'Ex Works',
+    exportClearance: 'Buyer',
+    mainFreight: 'Buyer',
+    insurance: 'Buyer',
+    importClearance: 'Buyer',
+    summary: 'Seller makes goods available at factory premises; buyer assumes full export, transit, and import responsibility.',
+  },
+  {
+    code: 'FOB',
+    name: 'Free On Board',
+    exportClearance: 'Seller',
+    mainFreight: 'Buyer',
+    insurance: 'Buyer',
+    importClearance: 'Buyer',
+    summary: 'Seller completes export clearance and loads cargo onto the nominated vessel at the port of shipment.',
+  },
+  {
+    code: 'CIF',
+    name: 'Cost, Insurance & Freight',
+    exportClearance: 'Seller',
+    mainFreight: 'Seller',
+    insurance: 'Seller',
+    importClearance: 'Buyer',
+    summary: 'Seller covers ocean freight and minimum marine insurance to the destination port; risk transfers on vessel loading.',
+  },
+  {
+    code: 'DAP',
+    name: 'Delivered at Place',
+    exportClearance: 'Seller',
+    mainFreight: 'Seller',
+    insurance: 'Seller (Risk)',
+    importClearance: 'Buyer',
+    summary: 'Seller delivers goods ready for unloading at the named destination terminal or facility prior to import duty settlement.',
+  },
+  {
+    code: 'DDP',
+    name: 'Delivered Duty Paid',
+    exportClearance: 'Seller',
+    mainFreight: 'Seller',
+    insurance: 'Seller (Risk)',
+    importClearance: 'Seller',
+    summary: 'Maximum seller obligation: NEON coordinates export, main carriage, import customs clearance, and duty-paid delivery.',
+  },
+];
+
 // Section 9: Quality Assurance
 export const QUALITY_GATES = [
   {

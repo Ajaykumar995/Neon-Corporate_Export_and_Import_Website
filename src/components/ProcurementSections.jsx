@@ -26,22 +26,22 @@ export default function ProcurementSections() {
                   key={item.step}
                   initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  className="flex flex-col"
+                  className="flex flex-col group"
                 >
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="w-14 h-14 rounded-md bg-[#10243A] text-white font-display font-bold text-lg flex items-center justify-center border-4 border-white shadow-sm">
+                    <div className="w-14 h-14 rounded-lg bg-[#073D2E] text-white font-display font-bold text-lg flex items-center justify-center border-4 border-white shadow-sm group-hover:bg-[#D96B16] transition-colors">
                       {item.step}
                     </div>
                     {idx < PROCUREMENT_STEPS.length - 1 && (
-                      <ArrowRight className="w-4 h-4 text-[#25B9D1] hidden lg:block ml-auto mr-2" />
+                      <ArrowRight className="w-4 h-4 text-[#D96B16] hidden lg:block ml-auto mr-2" />
                     )}
                   </div>
-                  <h3 className="font-display text-lg font-bold text-[#10243A] mb-2.5">
+                  <h3 className="font-display text-lg font-bold text-[#073D2E] mb-2.5">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-[#526577] leading-relaxed">
+                  <p className="text-sm text-[#4B5B53] leading-relaxed">
                     {item.description}
                   </p>
                 </motion.div>
@@ -52,7 +52,7 @@ export default function ProcurementSections() {
       </section>
 
       {/* SECTION 6: Why Choose Our Procurement Network? */}
-      <section id="about" className="py-20 lg:py-24 bg-[#F4F7FA] border-b border-slate-200/80">
+      <section id="about" className="scroll-mt-20 py-20 lg:py-24 bg-[#FAF9F6] border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             {/* Left: Visual & Editorial Summary */}
@@ -63,33 +63,33 @@ export default function ProcurementSections() {
                 subtitle="NEON bridges international buyers and audited manufacturers with commercial transparency, multi-region redundancy, and unified logistics."
               />
 
-              <div className="rounded-md overflow-hidden border border-slate-200 bg-[#10243A] aspect-[16/10]">
+              <div className="rounded-lg overflow-hidden border border-slate-200 bg-[#073D2E] aspect-[16/10] shadow-sm group">
                 <img
                   src="/images/intermodal-hub.jpg"
                   alt="Aerial view of intermodal maritime container terminal and gantry cranes"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               </div>
             </div>
 
-            {/* Right: 4 Structured Advantage Blocks (Left-border editorial style) */}
-            <div className="lg:col-span-6 grid sm:grid-cols-2 gap-6">
+            {/* Right: 4 Structured Advantage Blocks */}
+            <div className="lg:col-span-6 grid sm:grid-cols-2 gap-5">
               {PROCUREMENT_ADVANTAGES.map((adv, idx) => (
                 <motion.div
                   key={adv.title}
                   initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.4, delay: idx * 0.06 }}
-                  className="bg-white p-6 rounded-md border border-slate-200 border-l-4 border-l-[#174A70]"
+                  className="bg-white p-6 rounded-lg border border-slate-200 border-l-4 border-l-[#D96B16] hover:shadow-[0_8px_24px_rgba(7,61,46,0.06)] transition-shadow"
                 >
                   <div className="flex items-center gap-2 mb-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#25B9D1] shrink-0" />
-                    <h3 className="font-display text-base font-bold text-[#10243A]">
+                    <CheckCircle2 className="w-5 h-5 text-[#073D2E] shrink-0" />
+                    <h3 className="font-display text-base font-bold text-[#073D2E]">
                       {adv.title}
                     </h3>
                   </div>
-                  <p className="text-sm text-[#526577] leading-relaxed">
+                  <p className="text-sm text-[#4B5B53] leading-relaxed">
                     {adv.description}
                   </p>
                 </motion.div>

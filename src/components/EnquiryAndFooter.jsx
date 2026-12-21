@@ -41,16 +41,19 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
 
   useEffect(() => {
     if (prefillData) {
-      setFormData((prev) => ({
-        ...prev,
-        transportMode: prefillData.transportMode || prev.transportMode,
-        tradeDirection: prefillData.tradeDirection || prev.tradeDirection,
-        route: prefillData.route || prev.route,
-        email: prefillData.email || prev.email,
-        cargoDetails: prefillData.productCategory
-          ? `Product Category: ${prefillData.productCategory}\n${prev.cargoDetails}`
-          : prev.cargoDetails,
-      }));
+      setFormData((prev) => {
+        const cleanedDetails = prev.cargoDetails.replace(/^Product Category: .*\n?/, '');
+        return {
+          ...prev,
+          transportMode: prefillData.transportMode || prev.transportMode,
+          tradeDirection: prefillData.tradeDirection || prev.tradeDirection,
+          route: prefillData.route || prev.route,
+          email: prefillData.email || prev.email,
+          cargoDetails: prefillData.productCategory
+            ? `Product Category: ${prefillData.productCategory}\n${cleanedDetails}`
+            : prev.cargoDetails,
+        };
+      });
       setSubmittedSummary(null);
     }
   }, [prefillData]);
@@ -97,7 +100,7 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
   return (
     <>
       {/* SECTION 16: Global Business Enquiry & Call to Action */}
-      <section id="contact" className="py-20 lg:py-24 bg-white">
+      <section id="contact" className="scroll-mt-20 py-20 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             {/* Left: Corporate Trade Desk Info */}
@@ -108,46 +111,46 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
                 subtitle="Partner with NEON for structured export-import execution, international procurement, and multimodal freight coordination."
               />
 
-              <div className="bg-[#F4F7FA] border border-slate-200 rounded-md p-6 space-y-5">
+              <div className="bg-[#FAF9F6] border border-slate-200 rounded-lg p-6 space-y-5">
                 <div className="flex items-start gap-3.5">
-                  <Mail className="w-5 h-5 text-[#174A70] shrink-0 mt-0.5" />
+                  <Mail className="w-5 h-5 text-[#D96B16] shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#526577]">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#4B5B53]">
                       Trade &amp; Procurement Desk
                     </div>
-                    <div className="text-sm font-semibold text-[#10243A] mt-0.5">
+                    <div className="text-sm font-semibold text-[#073D2E] mt-0.5">
                       trade@neon-global.com
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <MapPin className="w-5 h-5 text-[#174A70] shrink-0 mt-0.5" />
+                  <MapPin className="w-5 h-5 text-[#D96B16] shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#526577]">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#4B5B53]">
                       Global Operations Coordination
                     </div>
-                    <div className="text-sm font-semibold text-[#10243A] mt-0.5">
+                    <div className="text-sm font-semibold text-[#073D2E] mt-0.5">
                       Asia-Pacific • Europe • Middle East • Americas
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <Clock className="w-5 h-5 text-[#174A70] shrink-0 mt-0.5" />
+                  <Clock className="w-5 h-5 text-[#D96B16] shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#526577]">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#4B5B53]">
                       Commercial Response Standard
                     </div>
-                    <div className="text-sm text-[#526577] mt-0.5 leading-relaxed">
+                    <div className="text-sm text-[#4B5B53] mt-0.5 leading-relaxed">
                       Structured routing and sourcing proposals prepared upon receipt of complete cargo specifications.
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="p-4 rounded-md bg-[#10243A]/5 border border-[#10243A]/15 flex items-start gap-3 text-xs text-[#526577] leading-relaxed">
-                <Info className="w-4 h-4 text-[#174A70] shrink-0 mt-0.5" />
+              <div className="p-4 rounded-lg bg-[#FFF7ED] border border-[#F28C28]/35 flex items-start gap-3 text-xs text-[#2C3E35] leading-relaxed">
+                <Info className="w-4 h-4 text-[#D96B16] shrink-0 mt-0.5" />
                 <span>
                   <strong>Frontend Demonstration Notice:</strong> This corporate website operates as a
                   frontend-only interface without a live backend server. Submitting the enquiry form
@@ -157,55 +160,55 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
             </div>
 
             {/* Right: Full Validated Enquiry Form */}
-            <div className="lg:col-span-7 bg-[#F4F7FA] border border-slate-200 rounded-md p-6 sm:p-8">
+            <div className="lg:col-span-7 bg-[#FAF9F6] border border-slate-200 rounded-lg p-6 sm:p-8">
               {submittedSummary ? (
-                <div className="bg-white border border-slate-200 rounded-md p-6 sm:p-8 space-y-5">
+                <div className="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 space-y-5">
                   <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-full bg-[#25B9D1]/15 text-[#174A70] flex items-center justify-center">
+                    <div className="w-11 h-11 rounded-full bg-[#FFF7ED] text-[#D96B16] border border-[#F28C28]/30 flex items-center justify-center">
                       <CheckCircle2 className="w-6 h-6" />
                     </div>
                     <div>
-                      <span className="text-xs font-mono font-bold text-[#174A70]">
+                      <span className="text-xs font-mono font-bold text-[#D96B16]">
                         REF: {submittedSummary.referenceId}
                       </span>
-                      <h3 className="font-display text-xl font-bold text-[#10243A]">
+                      <h3 className="font-display text-xl font-bold text-[#073D2E]">
                         Trade Enquiry Validated (Frontend Preview)
                       </h3>
                     </div>
                   </div>
 
-                  <p className="text-sm text-[#526577] leading-relaxed">
+                  <p className="text-sm text-[#4B5B53] leading-relaxed">
                     Your enquiry has been validated in the browser. Because this site is a frontend-only
                     deployment, no data was transmitted to an external server.
                   </p>
 
-                  <div className="bg-[#F4F7FA] border border-slate-200 rounded p-4 grid sm:grid-cols-2 gap-3 text-xs">
+                  <div className="bg-[#FAF9F6] border border-slate-200 rounded-md p-4 grid sm:grid-cols-2 gap-3 text-xs">
                     <div>
-                      <span className="text-[#526577] block">Company</span>
-                      <span className="font-semibold text-[#10243A]">{submittedSummary.companyName}</span>
+                      <span className="text-[#4B5B53] block">Company</span>
+                      <span className="font-semibold text-[#073D2E]">{submittedSummary.companyName}</span>
                     </div>
                     <div>
-                      <span className="text-[#526577] block">Contact</span>
-                      <span className="font-semibold text-[#10243A]">
+                      <span className="text-[#4B5B53] block">Contact</span>
+                      <span className="font-semibold text-[#073D2E]">
                         {submittedSummary.contactName} ({submittedSummary.email})
                       </span>
                     </div>
                     <div>
-                      <span className="text-[#526577] block">Scope &amp; Mode</span>
-                      <span className="font-semibold text-[#10243A]">
+                      <span className="text-[#4B5B53] block">Scope &amp; Mode</span>
+                      <span className="font-semibold text-[#073D2E]">
                         {submittedSummary.tradeDirection} • {submittedSummary.transportMode.toUpperCase()} ({submittedSummary.incoterms})
                       </span>
                     </div>
                     <div>
-                      <span className="text-[#526577] block">Corridor</span>
-                      <span className="font-semibold text-[#10243A]">{submittedSummary.route}</span>
+                      <span className="text-[#4B5B53] block">Corridor</span>
+                      <span className="font-semibold text-[#073D2E]">{submittedSummary.route}</span>
                     </div>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => setSubmittedSummary(null)}
-                    className="px-5 py-2.5 rounded bg-[#10243A] text-white text-sm font-semibold hover:bg-[#174A70] transition-colors cursor-pointer"
+                    className="px-5 py-2.5 rounded-md bg-[#073D2E] text-white text-sm font-semibold hover:bg-[#0B523E] transition-colors cursor-pointer"
                   >
                     Edit or Submit Another Enquiry
                   </button>
@@ -214,7 +217,7 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
                 <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="companyName" className="block text-xs font-semibold text-[#10243A] mb-1.5">
+                      <label htmlFor="companyName" className="block text-xs font-semibold text-[#073D2E] mb-1.5">
                         Company Name *
                       </label>
                       <input
@@ -223,7 +226,7 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
                         value={formData.companyName}
                         onChange={(e) => handleChange('companyName', e.target.value)}
                         placeholder="Acme Industrial Corp."
-                        className="w-full px-3.5 py-2.5 rounded bg-white border border-slate-300 text-sm text-[#172B3A] focus:outline-none focus:border-[#174A70]"
+                        className="w-full h-11 px-3.5 rounded-md bg-white border border-slate-300 text-sm text-[#172B3A] focus:outline-none focus:border-[#073D2E]"
                       />
                       {errors.companyName && (
                         <p className="text-xs text-red-700 mt-1 flex items-center gap-1">
@@ -233,7 +236,7 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
                     </div>
 
                     <div>
-                      <label htmlFor="contactName" className="block text-xs font-semibold text-[#10243A] mb-1.5">
+                      <label htmlFor="contactName" className="block text-xs font-semibold text-[#073D2E] mb-1.5">
                         Contact Person *
                       </label>
                       <input
@@ -242,7 +245,7 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
                         value={formData.contactName}
                         onChange={(e) => handleChange('contactName', e.target.value)}
                         placeholder="Full Name &amp; Title"
-                        className="w-full px-3.5 py-2.5 rounded bg-white border border-slate-300 text-sm text-[#172B3A] focus:outline-none focus:border-[#174A70]"
+                        className="w-full h-11 px-3.5 rounded-md bg-white border border-slate-300 text-sm text-[#172B3A] focus:outline-none focus:border-[#073D2E]"
                       />
                       {errors.contactName && (
                         <p className="text-xs text-red-700 mt-1 flex items-center gap-1">
@@ -254,7 +257,7 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="workEmail" className="block text-xs font-semibold text-[#10243A] mb-1.5">
+                      <label htmlFor="workEmail" className="block text-xs font-semibold text-[#073D2E] mb-1.5">
                         Corporate Email *
                       </label>
                       <input
@@ -263,7 +266,7 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
                         value={formData.email}
                         onChange={(e) => handleChange('email', e.target.value)}
                         placeholder="supplychain@company.com"
-                        className="w-full px-3.5 py-2.5 rounded bg-white border border-slate-300 text-sm text-[#172B3A] focus:outline-none focus:border-[#174A70]"
+                        className="w-full h-11 px-3.5 rounded-md bg-white border border-slate-300 text-sm text-[#172B3A] focus:outline-none focus:border-[#073D2E]"
                       />
                       {errors.email && (
                         <p className="text-xs text-red-700 mt-1 flex items-center gap-1">
@@ -273,7 +276,7 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
                     </div>
 
                     <div>
-                      <label htmlFor="phone" className="block text-xs font-semibold text-[#10243A] mb-1.5">
+                      <label htmlFor="phone" className="block text-xs font-semibold text-[#073D2E] mb-1.5">
                         Phone / Direct Line (Optional)
                       </label>
                       <input
@@ -282,17 +285,17 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
                         value={formData.phone}
                         onChange={(e) => handleChange('phone', e.target.value)}
                         placeholder="+1 (555) 010-2000"
-                        className="w-full px-3.5 py-2.5 rounded bg-white border border-slate-300 text-sm text-[#172B3A] focus:outline-none focus:border-[#174A70]"
+                        className="w-full h-11 px-3.5 rounded-md bg-white border border-slate-300 text-sm text-[#172B3A] focus:outline-none focus:border-[#073D2E]"
                       />
                     </div>
                   </div>
 
                   {/* Transport Mode Selection */}
                   <div>
-                    <label className="block text-xs font-semibold text-[#10243A] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#073D2E] mb-1.5">
                       Transport Mode
                     </label>
-                    <div className="grid grid-cols-3 gap-2.5">
+                    <div className="grid grid-cols-3 gap-2.5" role="radiogroup" aria-label="Full Enquiry Transport Mode">
                       {TRANSPORT_MODES.map((mode) => {
                         const Icon = MODE_ICONS[mode.id];
                         const active = formData.transportMode === mode.id;
@@ -300,31 +303,33 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
                           <button
                             key={mode.id}
                             type="button"
+                            role="radio"
+                            aria-checked={active}
                             onClick={() => handleChange('transportMode', mode.id)}
-                            className={`py-2.5 px-3 rounded border text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                            className={`py-2.5 px-2 sm:px-3 rounded-md border text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 sm:gap-2 transition-colors cursor-pointer ${
                               active
-                                ? 'bg-[#10243A] border-[#10243A] text-white'
-                                : 'bg-white border-slate-300 text-[#172B3A] hover:border-[#174A70]'
+                                ? 'bg-[#073D2E] border-[#073D2E] text-white'
+                                : 'bg-white border-slate-300 text-[#073D2E] hover:border-[#D96B16]'
                             }`}
                           >
-                            <Icon className={`w-4 h-4 ${active ? 'text-[#25B9D1]' : 'text-[#174A70]'}`} />
-                            {mode.label}
+                            <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#F28C28]' : 'text-[#D96B16]'}`} />
+                            <span className="truncate">{mode.label}</span>
                           </button>
                         );
                       })}
                     </div>
                   </div>
 
-                  <div className="grid sm:grid-cols-3 gap-4">
-                    <div>
-                      <label htmlFor="tradeDirection" className="block text-xs font-semibold text-[#10243A] mb-1.5">
+                  <div className="grid sm:grid-cols-12 gap-4">
+                    <div className="sm:col-span-3">
+                      <label htmlFor="tradeDirection" className="block text-xs font-semibold text-[#073D2E] mb-1.5">
                         Trade Scope
                       </label>
                       <select
                         id="tradeDirection"
                         value={formData.tradeDirection}
                         onChange={(e) => handleChange('tradeDirection', e.target.value)}
-                        className="w-full px-3 py-2.5 rounded bg-white border border-slate-300 text-sm text-[#172B3A] focus:outline-none focus:border-[#174A70]"
+                        className="w-full h-11 px-3 rounded-md bg-white border border-slate-300 text-sm text-[#172B3A] focus:outline-none focus:border-[#073D2E]"
                       >
                         <option value="Export">Export</option>
                         <option value="Import">Import</option>
@@ -333,15 +338,15 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
                       </select>
                     </div>
 
-                    <div>
-                      <label htmlFor="incoterms" className="block text-xs font-semibold text-[#10243A] mb-1.5">
+                    <div className="sm:col-span-4">
+                      <label htmlFor="incoterms" className="block text-xs font-semibold text-[#073D2E] mb-1.5">
                         Preferred Incoterms
                       </label>
                       <select
                         id="incoterms"
                         value={formData.incoterms}
                         onChange={(e) => handleChange('incoterms', e.target.value)}
-                        className="w-full px-3 py-2.5 rounded bg-white border border-slate-300 text-sm text-[#172B3A] focus:outline-none focus:border-[#174A70]"
+                        className="w-full h-11 px-3 rounded-md bg-white border border-slate-300 text-sm text-[#172B3A] focus:outline-none focus:border-[#073D2E]"
                       >
                         <option value="EXW">EXW (Ex Works)</option>
                         <option value="FOB">FOB (Free On Board)</option>
@@ -351,8 +356,8 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
                       </select>
                     </div>
 
-                    <div>
-                      <label htmlFor="route" className="block text-xs font-semibold text-[#10243A] mb-1.5">
+                    <div className="sm:col-span-5">
+                      <label htmlFor="route" className="block text-xs font-semibold text-[#073D2E] mb-1.5">
                         Origin → Destination *
                       </label>
                       <input
@@ -361,7 +366,7 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
                         value={formData.route}
                         onChange={(e) => handleChange('route', e.target.value)}
                         placeholder="e.g., Mumbai → Hamburg"
-                        className="w-full px-3.5 py-2.5 rounded bg-white border border-slate-300 text-sm text-[#172B3A] focus:outline-none focus:border-[#174A70]"
+                        className="w-full h-11 px-3.5 rounded-md bg-white border border-slate-300 text-sm text-[#172B3A] focus:outline-none focus:border-[#073D2E]"
                       />
                     </div>
                   </div>
@@ -372,7 +377,7 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
                   )}
 
                   <div>
-                    <label htmlFor="cargoDetails" className="block text-xs font-semibold text-[#10243A] mb-1.5">
+                    <label htmlFor="cargoDetails" className="block text-xs font-semibold text-[#073D2E] mb-1.5">
                       Cargo Specifications, HS Code, or Sourcing Brief *
                     </label>
                     <textarea
@@ -381,7 +386,7 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
                       value={formData.cargoDetails}
                       onChange={(e) => handleChange('cargoDetails', e.target.value)}
                       placeholder="Specify commodity, estimated volume/weight (FCL/LCL/kg), packaging, and target timeline..."
-                      className="w-full px-3.5 py-2.5 rounded bg-white border border-slate-300 text-sm text-[#172B3A] focus:outline-none focus:border-[#174A70]"
+                      className="w-full px-3.5 py-2.5 rounded-md bg-white border border-slate-300 text-sm text-[#172B3A] focus:outline-none focus:border-[#073D2E]"
                     />
                     {errors.cargoDetails && (
                       <p className="text-xs text-red-700 mt-1 flex items-center gap-1">
@@ -392,9 +397,9 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 px-6 rounded bg-[#10243A] text-white font-semibold text-sm hover:bg-[#174A70] transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full h-12 px-6 rounded-md bg-[#073D2E] text-white font-semibold text-sm hover:bg-[#0B523E] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm"
                   >
-                    <Send className="w-4 h-4 text-[#25B9D1]" />
+                    <Send className="w-4 h-4 text-[#F28C28]" />
                     Submit Commercial Enquiry
                   </button>
                 </form>
@@ -405,13 +410,13 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
       </section>
 
       {/* SECTION 17: Corporate Footer */}
-      <footer className="bg-[#10243A] text-slate-300 border-t border-white/10">
+      <footer className="bg-[#052B20] text-slate-300 border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
             {/* Brand Column */}
             <div className="lg:col-span-4 space-y-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded bg-[#25B9D1]/15 border border-[#25B9D1]/40 flex items-center justify-center text-[#25B9D1]">
+                <div className="w-9 h-9 rounded-md bg-[#F28C28]/15 border border-[#F28C28]/40 flex items-center justify-center text-[#F28C28]">
                   <Globe className="w-5 h-5" />
                 </div>
                 <div>
@@ -443,7 +448,7 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
                         e.preventDefault();
                         onNavigate(link.id);
                       }}
-                      className="text-slate-400 hover:text-[#25B9D1] transition-colors"
+                      className="text-slate-400 hover:text-[#F28C28] transition-colors"
                     >
                       {link.label}
                     </a>
@@ -493,9 +498,9 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded bg-[#10243A] text-white border border-[#25B9D1]/50 shadow-lg hover:bg-[#174A70] transition-colors flex items-center justify-center cursor-pointer"
+          className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-md bg-[#073D2E] text-white border border-[#F28C28]/50 shadow-lg hover:bg-[#0B523E] transition-colors flex items-center justify-center cursor-pointer"
         >
-          <ArrowUp className="w-5 h-5 text-[#25B9D1]" />
+          <ArrowUp className="w-5 h-5 text-[#F28C28]" />
         </button>
       )}
     </>

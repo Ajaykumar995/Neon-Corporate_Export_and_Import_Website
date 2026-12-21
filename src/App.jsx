@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import ServicesAndPortfolio from './components/ServicesAndPortfolio';
@@ -52,38 +53,40 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#172B3A]">
-      {/* Section 1: Corporate Header & Navigation */}
-      <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col bg-white text-[#172B3A]">
+        {/* Section 1: Corporate Header & Navigation */}
+        <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
 
-      <main className="flex-1">
-        {/* Section 2: Global Trade Hero Section */}
-        <HeroSection
-          onExploreServices={() => scrollToSection('services')}
-          onRequestQuote={handleRequestQuote}
-        />
+        <main className="flex-1">
+          {/* Section 2: Global Trade Hero Section */}
+          <HeroSection
+            onExploreServices={() => scrollToSection('services')}
+            onRequestQuote={handleRequestQuote}
+          />
 
-        {/* Sections 3 & 4: Comprehensive Services + Global Product Portfolio */}
-        <ServicesAndPortfolio onSelectProductCategory={handleSelectProductCategory} />
+          {/* Sections 3 & 4: Comprehensive Services + Global Product Portfolio */}
+          <ServicesAndPortfolio onSelectProductCategory={handleSelectProductCategory} />
 
-        {/* Sections 5 & 6: Procurement Solutions + Why Choose Our Procurement Network? */}
-        <ProcurementSections />
+          {/* Sections 5 & 6: Procurement Solutions + Why Choose Our Procurement Network? */}
+          <ProcurementSections />
 
-        {/* Sections 7, 8 & 9: Documentation, Customs Compliance & Quality Assurance */}
-        <ComplianceAndQuality />
+          {/* Sections 7, 8 & 9: Documentation, Customs Compliance & Quality Assurance */}
+          <ComplianceAndQuality />
 
-        {/* Sections 10, 11 & 12: Supply Chain Operations, How NEON Works & Warehousing */}
-        <OperationsAndWarehousing />
+          {/* Sections 10, 11 & 12: Supply Chain Operations, How NEON Works & Warehousing */}
+          <OperationsAndWarehousing />
 
-        {/* Sections 13, 14 & 15: Global Buyers & Suppliers, Why Businesses Choose NEON & Trusted Sectors */}
-        <NetworkAndTrust />
+          {/* Sections 13, 14 & 15: Global Buyers & Suppliers, Why Businesses Choose NEON & Trusted Sectors */}
+          <NetworkAndTrust />
 
-        {/* Section 16 & 17: Global Business Enquiry & Corporate Footer */}
-        <EnquiryAndFooter
-          prefillData={enquiryPrefill}
-          onNavigate={scrollToSection}
-        />
-      </main>
-    </div>
+          {/* Section 16 & 17: Global Business Enquiry & Corporate Footer */}
+          <EnquiryAndFooter
+            prefillData={enquiryPrefill}
+            onNavigate={scrollToSection}
+          />
+        </main>
+      </div>
+    </MotionConfig>
   );
 }
