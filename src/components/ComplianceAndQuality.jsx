@@ -52,11 +52,11 @@ export default function ComplianceAndQuality() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{ duration: 0.35, delay: idx * 0.04 }}
-                    className={`p-6 sm:p-7 flex items-start gap-4 hover:bg-[#FAF9F6] transition-colors ${
+                    className={`p-6 sm:p-7 flex items-start gap-4 hover:bg-[#F5F7F5] transition-colors ${
                       idx >= 2 ? 'border-t border-slate-200' : ''
                     }`}
                   >
-                    <div className="w-11 h-11 rounded-md bg-[#FAF9F6] border border-slate-200 flex items-center justify-center text-[#073D2E] shrink-0">
+                    <div className="w-11 h-11 rounded-md bg-[#F5F7F5] border border-slate-200 flex items-center justify-center text-[#073D2E] shrink-0">
                       <Icon className="w-5 h-5" strokeWidth={1.8} />
                     </div>
                     <div className="min-w-0">
@@ -197,7 +197,7 @@ export default function ComplianceAndQuality() {
       </section>
 
       {/* SECTION 9: Quality Assurance */}
-      <section className="py-20 lg:py-24 bg-[#FAF9F6] border-b border-slate-200/80">
+      <section className="py-20 lg:py-24 bg-[#F5F7F5] border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             {/* Left Image */}

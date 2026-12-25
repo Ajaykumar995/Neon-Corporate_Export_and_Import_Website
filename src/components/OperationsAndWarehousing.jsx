@@ -42,7 +42,7 @@ export default function OperationsAndWarehousing() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.4, delay: idx * 0.06 }}
-                  className="relative bg-[#FAF9F6] border border-slate-200 rounded-lg p-6 flex flex-col justify-between hover:border-[#D96B16]/60 hover:bg-white transition-colors"
+                  className="relative bg-[#F5F7F5] border border-slate-200 rounded-lg p-6 flex flex-col justify-between hover:border-[#D96B16]/60 hover:bg-white transition-colors"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
@@ -77,7 +77,7 @@ export default function OperationsAndWarehousing() {
       </section>
 
       {/* SECTION 11: How NEON Global Trade Works */}
-      <section className="py-20 lg:py-24 bg-[#FAF9F6] border-b border-slate-200/80 bg-architectural-grid">
+      <section className="py-20 lg:py-24 bg-[#F5F7F5] border-b border-slate-200/80 bg-architectural-grid">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-28">

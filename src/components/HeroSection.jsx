@@ -31,7 +31,8 @@ export default function HeroSection({ onExploreServices, onRequestQuote }) {
 
   const [selectedMode, setSelectedMode] = useState('sea');
   const [tradeType, setTradeType] = useState('Export');
-  const [corridor, setCorridor] = useState('');
+  const [origin, setOrigin] = useState('');
+  const [destination, setDestination] = useState('');
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -41,8 +42,8 @@ export default function HeroSection({ onExploreServices, onRequestQuote }) {
   const handleQuickSubmit = (e) => {
     e.preventDefault();
     setError('');
-    if (!corridor.trim()) {
-      setError('Please specify your origin and destination route.');
+    if (!origin.trim() || !destination.trim()) {
+      setError('Please specify both origin and destination.');
       return;
     }
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -53,7 +54,7 @@ export default function HeroSection({ onExploreServices, onRequestQuote }) {
     onRequestQuote({
       transportMode: selectedMode,
       tradeDirection: tradeType,
-      route: corridor.trim(),
+      route: `${origin.trim()} → ${destination.trim()}`,
       email: email.trim(),
     });
   };
@@ -244,7 +245,7 @@ export default function HeroSection({ onExploreServices, onRequestQuote }) {
                           }}
                           role="radio"
                           aria-checked={isSelected}
-                          className={`flex flex-col items-center justify-center py-3 px-2 rounded-lg border text-center transition-all cursor-pointer ${
+                          className={`flex flex-col items-center justify-center py-2.5 sm:py-3 px-1.5 sm:px-2 rounded-lg border text-center transition-all cursor-pointer min-w-0 ${
                             isSelected
                               ? 'bg-[#073D2E] border-[#073D2E] text-white shadow-sm'
                               : 'bg-[#FFF7ED] border-[#F28C28]/25 text-[#073D2E] hover:border-[#D96B16]'
@@ -255,7 +256,7 @@ export default function HeroSection({ onExploreServices, onRequestQuote }) {
                               isSelected ? 'text-[#F28C28]' : 'text-[#D96B16]'
                             }`}
                           />
-                          <span className="text-xs font-semibold">{mode.label}</span>
+                          <span className="text-[11px] sm:text-xs font-semibold leading-tight">{mode.label}</span>
                         </button>
                       );
                     })}
@@ -271,13 +272,13 @@ export default function HeroSection({ onExploreServices, onRequestQuote }) {
                   <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#4B5B53] mb-2">
                     Trade Scope
                   </label>
-                  <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+                  <div className="flex flex-wrap sm:grid sm:grid-cols-3 gap-2 sm:gap-2.5">
                     {['Export', 'Import', 'Procurement'].map((scope) => (
                       <button
                         key={scope}
                         type="button"
                         onClick={() => setTradeType(scope)}
-                        className={`py-2.5 px-1.5 sm:px-2 rounded-lg text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                        className={`flex-1 min-w-[86px] py-2.5 px-2 rounded-lg text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                           tradeType === scope
                             ? 'bg-[#D96B16] border-[#D96B16] text-white shadow-2xs'
                             : 'bg-white border-slate-200 text-[#2C3E35] hover:border-[#F28C28]'
@@ -291,21 +292,39 @@ export default function HeroSection({ onExploreServices, onRequestQuote }) {
 
                 {/* Quick Corridor Form */}
                 <form onSubmit={handleQuickSubmit} className="space-y-3.5" noValidate>
-                  <div>
-                    <label htmlFor="hero-corridor" className="block text-xs font-semibold text-[#073D2E] mb-1.5">
-                      Origin → Destination Corridor
-                    </label>
-                    <input
-                      id="hero-corridor"
-                      type="text"
-                      value={corridor}
-                      onChange={(e) => {
-                        setCorridor(e.target.value);
-                        setSubmitted(false);
-                      }}
-                      placeholder="e.g., Shanghai Port → Rotterdam"
-                      className="w-full h-11 px-3.5 rounded-lg bg-white border border-slate-300 text-sm text-[#172B3A] placeholder:text-slate-400 focus:outline-none focus:border-[#073D2E] focus:ring-1 focus:ring-[#073D2E]"
-                    />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label htmlFor="hero-origin" className="block text-xs font-semibold text-[#073D2E] mb-1.5">
+                        Origin
+                      </label>
+                      <input
+                        id="hero-origin"
+                        type="text"
+                        value={origin}
+                        onChange={(e) => {
+                          setOrigin(e.target.value);
+                          setSubmitted(false);
+                        }}
+                        placeholder="e.g., Shanghai Port"
+                        className="w-full h-11 px-3.5 rounded-lg bg-white border border-slate-300 text-sm text-[#172B3A] placeholder:text-slate-400 focus:outline-none focus:border-[#073D2E] focus:ring-1 focus:ring-[#073D2E]"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="hero-destination" className="block text-xs font-semibold text-[#073D2E] mb-1.5">
+                        Destination
+                      </label>
+                      <input
+                        id="hero-destination"
+                        type="text"
+                        value={destination}
+                        onChange={(e) => {
+                          setDestination(e.target.value);
+                          setSubmitted(false);
+                        }}
+                        placeholder="e.g., Rotterdam"
+                        className="w-full h-11 px-3.5 rounded-lg bg-white border border-slate-300 text-sm text-[#172B3A] placeholder:text-slate-400 focus:outline-none focus:border-[#073D2E] focus:ring-1 focus:ring-[#073D2E]"
+                      />
+                    </div>
                   </div>
 
                   <div>

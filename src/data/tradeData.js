@@ -34,92 +34,92 @@ export const TRANSPORT_MODES = [
 // Section 3: Our Comprehensive Services
 export const SERVICES_DATA = [
   {
-    id: 'export-management',
-    tag: 'Outbound Trade',
-    title: 'International Export Operations',
+    id: 'sea-freight',
+    tag: 'Ocean Cargo',
+    title: 'Sea Freight',
     description:
-      'End-to-end export execution from factory-floor readiness to overseas port delivery, structured around agreed Incoterms and buyer specifications.',
-    capabilities: ['Export Licensing & Permits', 'Container Stuffing & Sealing', 'Letter of Credit Coordination'],
+      'Full Container Load (FCL), Less-than-Container Load (LCL), and breakbulk maritime routing connecting major international deepwater ports.',
+    capabilities: ['FCL & LCL Consolidation', 'Port-to-Port & Door-to-Door', 'Container Stuffing & Sealing'],
   },
   {
-    id: 'import-sourcing',
-    tag: 'Inbound Trade',
-    title: 'Structured Import & Clearance',
+    id: 'air-freight',
+    tag: 'Priority Air',
+    title: 'Air Freight',
     description:
-      'Seamless inbound cargo management with pre-arrival tariff classification, duty optimization, and coordinated last-mile delivery to your facility.',
-    capabilities: ['Pre-Arrival Filing', 'Bonded Transit Handling', 'Port-to-Plant Drayage'],
+      'Time-critical air cargo consolidation, charter coordination, and airport-to-airport customs release for high-value and urgent shipments.',
+    capabilities: ['Priority & Standard Airlift', 'Export Air Waybill Handling', 'Temperature-Aware Routing'],
+  },
+  {
+    id: 'land-transportation',
+    tag: 'Overland & Rail',
+    title: 'Land Transportation',
+    description:
+      'Dedicated Full Truckload (FTL), Less-than-Truckload (LTL), and intermodal rail drayage linking manufacturing zones with port terminals.',
+    capabilities: ['Cross-Border Road & Rail', 'Port-to-Plant Drayage', 'Scheduled Factory Pickups'],
+  },
+  {
+    id: 'warehouse-distribution',
+    tag: 'Storage & 3PL',
+    title: 'Warehouse & Distribution',
+    description:
+      'Strategic port-adjacent storage, bonded inventory staging, cross-docking, and regional order fulfillment with lot-level visibility.',
+    capabilities: ['Cross-Docking & Deconsolidation', 'Export Palletization & Labeling', 'Bonded Inventory Staging'],
+  },
+  {
+    id: 'customs-clearance',
+    tag: 'Regulatory',
+    title: 'Customs Clearance',
+    description:
+      'Accurate HS tariff classification, pre-arrival filing, rules-of-origin verification, and regulatory compliance to prevent border delays.',
+    capabilities: ['HS Tariff Classification', 'Origin & FTA Documentation', 'Import & Export Release'],
   },
   {
     id: 'global-procurement',
     tag: 'Strategic Sourcing',
-    title: 'Global Procurement & Vendor Management',
+    title: 'Global Trade & Procurement',
     description:
-      'Direct manufacturer identification, commercial negotiation, and multi-supplier consolidation tailored to enterprise bill-of-materials requirements.',
-    capabilities: ['Supplier Due Diligence', 'Contract & Price Benchmarking', 'Consolidated Order Dispatch'],
-  },
-  {
-    id: 'multimodal-freight',
-    tag: 'Freight Forwarding',
-    title: 'Multimodal Freight & Routing',
-    description:
-      'Coordinated sea, air, and land freight solutions engineered to balance transit velocity, cargo integrity, and landed-cost predictability.',
-    capabilities: ['Ocean FCL / LCL Routing', 'Priority Air Consolidation', 'Intermodal Rail & Road'],
-  },
-  {
-    id: 'customs-brokerage',
-    tag: 'Regulatory',
-    title: 'Customs Brokerage & Trade Advisory',
-    description:
-      'Accurate HS code classification, rules-of-origin verification, and regulatory compliance to prevent border holds and demurrage exposure.',
-    capabilities: ['HS Tariff Classification', 'Origin & FTA Documentation', 'Audit-Ready Recordkeeping'],
-  },
-  {
-    id: 'warehousing-3pl',
-    tag: 'Storage & Fulfillment',
-    title: 'Bonded Warehousing & Distribution',
-    description:
-      'Strategic port-adjacent storage, cross-docking, inventory staging, and regional order distribution backed by real-time stock visibility.',
-    capabilities: ['Cross-Docking & Deconsolidation', 'Palletization & Labeling', 'Regional Dispatch Control'],
+      'Direct manufacturer identification, commercial negotiation, and multi-supplier consolidation tailored to enterprise bill-of-materials.',
+    capabilities: ['Supplier Due Diligence', 'Letter of Credit Coordination', 'Consolidated Order Dispatch'],
   },
 ];
 
 // Section 4: Explore Our Global Product Portfolio
 export const PRODUCT_PORTFOLIO = [
   {
-    category: 'Industrial & Engineering Goods',
+    category: 'Agricultural Products',
     code: 'CAT-01',
-    summary: 'Precision machinery components, valves, fasteners, electrical enclosures, and industrial hardware for manufacturing lines.',
-    items: ['CNC & Machined Components', 'Industrial Pumps & Valves', 'Power Transmission Hardware'],
-  },
-  {
-    category: 'Raw Materials & Metals',
-    code: 'CAT-02',
-    summary: 'Mill-certified ferrous and non-ferrous alloys, rolled coils, extrusions, and industrial polymers for downstream processing.',
-    items: ['Stainless & Carbon Steel Products', 'Aluminum Extrusions & Sheets', 'Engineering Polymers & Resins'],
-  },
-  {
-    category: 'Agricultural & Food Commodities',
-    code: 'CAT-03',
-    summary: 'Traceable bulk grains, oilseeds, pulses, and processed food ingredients handled under strict phytosanitary controls.',
+    summary: 'Traceable bulk grains, oilseeds, pulses, spices, and processed food ingredients handled under strict phytosanitary controls.',
     items: ['Grains, Pulses & Oilseeds', 'Refined & Crude Edible Oils', 'Spices & Food-Grade Ingredients'],
   },
   {
-    category: 'Chemicals & Specialty Inputs',
+    category: 'Industrial Machinery',
+    code: 'CAT-02',
+    summary: 'Precision manufacturing equipment, CNC assemblies, industrial pumps, valves, and heavy engineering components.',
+    items: ['CNC & Processing Machinery', 'Industrial Pumps, Valves & Compressors', 'Power Transmission & MRO Hardware'],
+  },
+  {
+    category: 'Textiles & Garments',
+    code: 'CAT-03',
+    summary: 'Commercial-grade woven and knitted fabrics, technical textiles, home furnishings, and export-packed apparel lines.',
+    items: ['Cotton & Blended Fabrics', 'Ready-Made Apparel & Workwear', 'Commercial & Hospitality Textiles'],
+  },
+  {
+    category: 'Electronics & Electrical Products',
     code: 'CAT-04',
-    summary: 'Industrial-grade reagents, coatings, adhesives, and water-treatment chemicals transported with full SDS compliance.',
-    items: ['Industrial Solvents & Acids', 'Coating & Polymer Additives', 'Water Treatment Compounds'],
+    summary: 'Industrial switchgear, LED architectural lighting, power distribution enclosures, cables, and certified electronic assemblies.',
+    items: ['Switchgear & Control Panels', 'LED & Commercial Lighting Systems', 'Power Cables & Electrical Components'],
   },
   {
-    category: 'Packaging & Paper Products',
+    category: 'Raw Materials',
     code: 'CAT-05',
-    summary: 'Export-grade corrugated solutions, kraft paper rolls, flexible barrier films, and palletization consumables.',
-    items: ['Kraft Liner & Corrugated Board', 'Stretch & Barrier Films', 'FIBC Bulk Bags & Drums'],
+    summary: 'Mill-certified ferrous and non-ferrous metals, rolled steel coils, aluminum extrusions, and engineering polymers.',
+    items: ['Stainless & Carbon Steel Products', 'Aluminum Extrusions & Sheets', 'Industrial Polymers & Specialty Resins'],
   },
   {
-    category: 'Consumer & Commercial Goods',
+    category: 'Consumer Goods',
     code: 'CAT-06',
-    summary: 'High-volume commercial textiles, hospitality supplies, lighting fixtures, and retail-ready packaged merchandise.',
-    items: ['Commercial Textiles & Fabrics', 'LED & Architectural Lighting', 'Packaged FMCG Supplies'],
+    summary: 'High-volume retail-ready merchandise, household durables, packaging consumables, and commercial distribution supplies.',
+    items: ['Packaged FMCG & Household Goods', 'Corrugated & Flexible Packaging', 'Retail & Commercial Merchandise'],
   },
 ];
 

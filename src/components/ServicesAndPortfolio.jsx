@@ -15,12 +15,12 @@ import SectionHeader from './SectionHeader';
 import { SERVICES_DATA, PRODUCT_PORTFOLIO } from '../data/tradeData';
 
 const SERVICE_ICONS = {
-  'export-management': Ship,
-  'import-sourcing': PackageOpen,
+  'sea-freight': Ship,
+  'air-freight': PlaneTakeoff,
+  'land-transportation': PackageOpen,
+  'warehouse-distribution': Warehouse,
+  'customs-clearance': FileCheck2,
   'global-procurement': Briefcase,
-  'multimodal-freight': PlaneTakeoff,
-  'customs-brokerage': FileCheck2,
-  'warehousing-3pl': Warehouse,
 };
 
 export default function ServicesAndPortfolio({ onSelectProductCategory, onNavigate }) {
@@ -104,7 +104,7 @@ export default function ServicesAndPortfolio({ onSelectProductCategory, onNaviga
       </section>
 
       {/* SECTION 4: Explore Our Global Product Portfolio */}
-      <section id="products" className="scroll-mt-20 py-20 lg:py-24 bg-[#FAF9F6] border-b border-slate-200/80">
+      <section id="products" className="scroll-mt-20 py-20 lg:py-24 bg-[#F5F7F5] border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Trade Commodities & Goods"

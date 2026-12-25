@@ -6,9 +6,9 @@ A responsive, enterprise-grade corporate homepage for **NEON**, an international
 
 ## Visual Identity & Design System
 
-- **Primary Brand**: Deep Forest Green (`#073D2E`, `#052B20`)
-- **Warm Accent**: Amber / Burnt Orange (`#D96B16`, `#F28C28`)
-- **Surfaces**: Crisp White (`#FFFFFF`), Soft Cream (`#FFF7ED`), Warm Ivory (`#FAF9F6`)
+- **Primary Brand**: Deep Forest Green (`#073D2E`), Corporate Green (`#0C6B4F`)
+- **Warm Accent**: Premium Orange (`#F28C28`), Burnt Orange (`#D96B16`)
+- **Surfaces**: Crisp White (`#FFFFFF`), Warm Cream (`#FFF7ED`), Light Background (`#F5F7F5`)
 - **Typography**: `Plus Jakarta Sans` (display headings) and `Inter` (body copy)
 
 ---
@@ -16,9 +16,9 @@ A responsive, enterprise-grade corporate homepage for **NEON**, an international
 ## All 17 Implemented Homepage Sections
 
 1. **Corporate Header & Navigation** — Sticky header with scroll progress bar, `IntersectionObserver` active-section tracking, smooth scrolling, mobile drawer (`Escape` key supported), and *Get a Quote* CTA.
-2. **Global Trade Hero Section** — Warm orange/cream and deep forest green hero featuring Export/Import/Multimodal highlights, parallax maritime backdrop, and the interactive **Quick Trade Desk** (*Sea Freight*, *Air Freight*, *Land Transport*, trade scope toggle, and route pre-fill).
-3. **Our Comprehensive Services** — Six B2B trade, procurement, freight forwarding, customs brokerage, and warehousing service offerings.
-4. **Explore Our Global Product Portfolio** — Interactive six-vertical category selector (`CAT-01` through `CAT-06`) with a live specification panel and quote pre-fill action.
+2. **Global Trade Hero Section** — Warm orange/cream and deep forest green hero featuring Export/Import/Multimodal highlights, parallax maritime backdrop, and the interactive **Quick Trade Desk** (*Sea Freight*, *Air Freight*, *Land Transport*, trade scope toggle, Origin, Destination, Corporate Email, and pre-fill).
+3. **Our Comprehensive Services** — Six B2B offerings: *Sea Freight*, *Air Freight*, *Land Transportation*, *Warehouse & Distribution*, *Customs Clearance*, and *Global Trade & Procurement*.
+4. **Explore Our Global Product Portfolio** — Interactive six-vertical category selector (*Agricultural Products*, *Industrial Machinery*, *Textiles & Garments*, *Electronics & Electrical Products*, *Raw Materials*, *Consumer Goods*) with a live specification panel and quote pre-fill action.
 5. **Procurement Solutions** — Four-step horizontal sourcing and vendor-qualification workflow.
 6. **Why Choose Our Procurement Network?** — Split editorial layout with intermodal terminal photography and four procurement advantage blocks.
 7. **Documentation & Compliance** — Two-column corporate document registry ledger (`CI / PL`, `B/L / AWB`, `COO`, `LC / TT`, `INS`, `PHY / COA`).

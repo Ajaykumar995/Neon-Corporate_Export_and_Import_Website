@@ -111,7 +111,7 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
                 subtitle="Partner with NEON for structured export-import execution, international procurement, and multimodal freight coordination."
               />
 
-              <div className="bg-[#FAF9F6] border border-slate-200 rounded-lg p-6 space-y-5">
+              <div className="bg-[#F5F7F5] border border-slate-200 rounded-lg p-6 space-y-5">
                 <div className="flex items-start gap-3.5">
                   <Mail className="w-5 h-5 text-[#D96B16] shrink-0 mt-0.5" />
                   <div>
@@ -160,7 +160,7 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
             </div>
 
             {/* Right: Full Validated Enquiry Form */}
-            <div className="lg:col-span-7 bg-[#FAF9F6] border border-slate-200 rounded-lg p-6 sm:p-8">
+            <div className="lg:col-span-7 bg-[#F5F7F5] border border-slate-200 rounded-lg p-6 sm:p-8">
               {submittedSummary ? (
                 <div className="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 space-y-5">
                   <div className="flex items-center gap-3">
@@ -182,7 +182,7 @@ export default function EnquiryAndFooter({ prefillData, onNavigate }) {
                     deployment, no data was transmitted to an external server.
                   </p>
 
-                  <div className="bg-[#FAF9F6] border border-slate-200 rounded-md p-4 grid sm:grid-cols-2 gap-3 text-xs">
+                  <div className="bg-[#F5F7F5] border border-slate-200 rounded-md p-4 grid sm:grid-cols-2 gap-3 text-xs">
                     <div>
                       <span className="text-[#4B5B53] block">Company</span>
                       <span className="font-semibold text-[#073D2E]">{submittedSummary.companyName}</span>

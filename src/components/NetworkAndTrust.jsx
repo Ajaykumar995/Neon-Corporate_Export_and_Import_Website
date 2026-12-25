@@ -41,7 +41,7 @@ export default function NetworkAndTrust() {
                     onClick={() => setActiveRegion(item.region)}
                     className={`text-left p-5 rounded-lg border transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-[#0F5E47] border-[#F28C28] text-white shadow-md'
+                        ? 'bg-[#0C6B4F] border-[#F28C28] text-white shadow-md'
                         : 'bg-white/[0.04] border-white/15 text-slate-300 hover:border-white/35'
                     }`}
                   >
@@ -224,7 +224,7 @@ export default function NetworkAndTrust() {
       </section>
 
       {/* SECTION 15: Trusted by Businesses Worldwide */}
-      <section className="py-20 lg:py-24 bg-[#FAF9F6] border-b border-slate-200/80">
+      <section className="py-20 lg:py-24 bg-[#F5F7F5] border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Industry Alignment"

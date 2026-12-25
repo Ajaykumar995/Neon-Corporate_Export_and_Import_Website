@@ -52,7 +52,7 @@ export default function ProcurementSections() {
       </section>
 
       {/* SECTION 6: Why Choose Our Procurement Network? */}
-      <section id="about" className="scroll-mt-20 py-20 lg:py-24 bg-[#FAF9F6] border-b border-slate-200/80">
+      <section id="about" className="scroll-mt-20 py-20 lg:py-24 bg-[#F5F7F5] border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             {/* Left: Visual & Editorial Summary */}
