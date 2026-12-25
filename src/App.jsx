@@ -55,10 +55,17 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-white text-[#172B3A]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#073D2E] focus:text-white focus:text-sm focus:font-semibold"
+        >
+          Skip to main content
+        </a>
+
         {/* Section 1: Corporate Header & Navigation */}
         <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
 
-        <main className="flex-1">
+        <main id="main-content" className="flex-1">
           {/* Section 2: Global Trade Hero Section */}
           <HeroSection
             onExploreServices={() => scrollToSection('services')}
@@ -66,7 +73,10 @@ export default function App() {
           />
 
           {/* Sections 3 & 4: Comprehensive Services + Global Product Portfolio */}
-          <ServicesAndPortfolio onSelectProductCategory={handleSelectProductCategory} />
+          <ServicesAndPortfolio
+            onSelectProductCategory={handleSelectProductCategory}
+            onNavigate={scrollToSection}
+          />
 
           {/* Sections 5 & 6: Procurement Solutions + Why Choose Our Procurement Network? */}
           <ProcurementSections />

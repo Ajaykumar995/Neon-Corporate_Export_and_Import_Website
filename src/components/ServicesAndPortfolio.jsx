@@ -23,7 +23,7 @@ const SERVICE_ICONS = {
   'warehousing-3pl': Warehouse,
 };
 
-export default function ServicesAndPortfolio({ onSelectProductCategory }) {
+export default function ServicesAndPortfolio({ onSelectProductCategory, onNavigate }) {
   const [activeCategory, setActiveCategory] = useState(PRODUCT_PORTFOLIO[0].code);
 
   const selectedProduct =
@@ -42,6 +42,12 @@ export default function ServicesAndPortfolio({ onSelectProductCategory }) {
             />
             <a
               href="#contact"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('contact');
+                }
+              }}
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#073D2E] hover:text-[#D96B16] transition-colors shrink-0"
             >
               Discuss a Custom Trade Mandate
